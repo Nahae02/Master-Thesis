@@ -173,9 +173,7 @@ findCSBoundary <- function(side, lo, hi, ya, yb, na, nb, cumYa, cumYb, priorA1, 
   fLo <- safestats:::tryOrFailWithNA(f(lo))
   fHi <- safestats:::tryOrFailWithNA(f(hi))
   if (is.na(fLo) || is.na(fHi) || sign(fLo) == sign(fHi)) {
-    # Bisection couldn't bracket a root: the search is stuck and would
-    # otherwise silently freeze at the unchanged boundary forever -- flag it
-    # so the caller can exclude this (and every later) checkpoint.
+    # Flag if bisection couldn't bracket a root: the search is stuck freezes at unchanged boundary 
     return(list(value = if (side == "lower") lo else hi, stuck = TRUE))
   }
   list(value = stats::uniroot(f, lower = lo, upper = hi, tol = tol)$root, stuck = FALSE)
@@ -250,7 +248,7 @@ runOneReplicate <- function(m) {
   result
 }
 
-## ---- Run all M replicates in parallel, combine, save ----
+## ---- Run all M replicates in parallel ----
 
 allResults <- parallel::mclapply(seq_len(M), runOneReplicate, mc.cores = 100)
 dfRaw <- do.call(rbind, allResults)
