@@ -72,8 +72,8 @@ exp1 <- function(theta0 = 0.5, N = 300, M = 1000, gamma, look_every = 5) {
        e_rej = e_rej, e_stop = e_stop, f_rej = f_rej, f_stop = f_stop, N = N)
 }
 
-r1 <- exp1()                     # (Fisher every block is the slow part; ~1–2 min)
-print(r1$typeI)                  # expect evalue <= 0.05, fisher_peeking >> 0.05
+r1 <- exp1()                     
+print(r1$typeI)                  
 
 ## cumulative type-I error vs. number of blocks monitored
 grid <- seq(look_every <- 5, r1$N, by = 5)
